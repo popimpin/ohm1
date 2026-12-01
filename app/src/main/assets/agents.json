@@ -1,0 +1,42 @@
+{
+  "claude": {
+    "label": "Claude",
+    "colour": "#F08A4B",
+    "daylight_colour": "#8C3405",
+    "badge": "CLD",
+    "icon": "spark",
+    "role": "lead",
+    "good_at": ["judgement"],
+    "cost": "scarce"
+  },
+  "agy": {
+    "label": "Agy",
+    "colour": "#56B4E9",
+    "daylight_colour": "#0A588A",
+    "badge": "AGY",
+    "icon": "orbit",
+    "role": "worker",
+    "good_at": ["bulk_build"],
+    "cost": "paid"
+  },
+  "codex": {
+    "label": "Codex",
+    "colour": "#00C49A",
+    "daylight_colour": "#005F4B",
+    "badge": "CDX",
+    "icon": "terminal",
+    "role": "worker",
+    "good_at": ["code_edit"],
+    "cost": "paid"
+  },
+  "ollama": {
+    "label": "Ollama",
+    "colour": "#E5C07B",
+    "daylight_colour": "#6E4E05",
+    "badge": "OLM",
+    "icon": "chip",
+    "role": "worker",
+    "good_at": ["local_quick"],
+    "cost": "free"
+  }
+}

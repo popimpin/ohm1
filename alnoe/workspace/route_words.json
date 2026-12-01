@@ -1,0 +1,118 @@
+{
+  "version": 1,
+  "threshold": 1.2,
+  "min_margin": 0.8,
+  "kinds": {
+    "bulk_build": {
+      "label": "bulk build",
+      "patterns": [
+        {"regex": "\\b(?:make|create|generate|update|rename|convert|build|write|delete|check|audit)\\s+\\d+\\s+[a-z_]+", "weight": 2.0, "label": "count_items"},
+        {"regex": "\\b(?:go\\s+through|update|check|rename|convert|migrate|audit)\\s+(?:every|all(?:\\s+\\d+)?)\\s+[a-z_]+", "weight": 2.0, "label": "every_all"}
+      ],
+      "keywords": {
+        "bulk": 1.5,
+        "sweep": 1.5,
+        "batch": 1.5,
+        "fan out": 1.5,
+        "many files": 1.5,
+        "all files": 1.3,
+        "every file": 1.3,
+        "across": 0.7,
+        "migrate": 1.2,
+        "scaffold": 1.1,
+        "inventory": 1.1,
+        "export all": 1.3,
+        "crawl": 1.2,
+        "convert every": 1.3,
+        "folders": 0.8,
+        "directories": 0.9,
+        "templates": 0.7,
+        "30": 0.6,
+        "20": 0.6
+      }
+    },
+    "code_edit": {
+      "label": "code edit",
+      "patterns": [
+        {"regex": "\\bwhy\\s+(?:does|did|is)\\s+[a-z0-9_.-]+\\s+(?:say|fail|exit|complain|throw|crash|return)(?:s|ed|ing)?\\b", "weight": 1.8, "label": "tool_error_q"},
+        {"regex": "\\b(?:how\\s+(?:do\\s+i|to)\\s+fix|failed\\s+with|exit(?:ed)?\\s+with\\s+code|stacktrace)\\b", "weight": 1.6, "label": "error_fix"}
+      ],
+      "keywords": {
+        "unit test": 1.5,
+        "pytest": 1.5,
+        "refactor": 1.4,
+        "patch": 1.3,
+        "bug": 1.3,
+        "traceback": 1.4,
+        "debug": 1.3,
+        "regex": 1.3,
+        "lint": 1.3,
+        "type annotations": 1.4,
+        "function": 1.1,
+        "parser": 1.1,
+        "validation": 1.1,
+        "timeout": 1.0,
+        "edge case": 1.0,
+        "off-by-one": 1.4,
+        "fix": 0.9,
+        "test": 0.8,
+        "implement": 1.0,
+        "repo": 0.7,
+        ".py": 1.0
+      }
+    },
+    "judgement": {
+      "label": "judgement",
+      "patterns": [
+        {"regex": "\\b(?:check|review|audit|critique|evaluate)\\s+(?:[a-z0-9_-]+'s\\s+work|this\\s+design|the\\s+design|this\\s+branch|the\\s+patch)\\b", "weight": 1.6, "label": "review_work"},
+        {"regex": "\\bwhat\\s+are\\s+the\\s+(?:risks?|trade-?offs?|pros\\s+and\\s+cons)\\b|\\b(?:pros\\s+and\\s+cons|is\\s+this\\s+(?:design\\s+)?safe|safe\\s+for)\\b", "weight": 1.6, "label": "risk_check"}
+      ],
+      "keywords": {
+        "is this right": 1.8,
+        "architecture": 1.4,
+        "trade-offs": 1.5,
+        "tradeoffs": 1.5,
+        "critique": 1.5,
+        "evaluate": 1.3,
+        "should we": 1.4,
+        "recommend": 1.3,
+        "compare": 1.2,
+        "judge": 1.4,
+        "blind spots": 1.4,
+        "milestones": 1.2,
+        "priority": 1.1,
+        "risk": 1.0,
+        "review": 1.0,
+        "plan": 1.0,
+        "decide": 1.1,
+        "backlog": 0.8
+      }
+    },
+    "local_quick": {
+      "label": "local quick",
+      "patterns": [
+        {"regex": "\\b\\d+(?:\\.\\d+)?\\s*(?:[+\\-*/]|%\\s*of|percent\\s+of)\\s*\\d+(?:\\.\\d+)?\\b", "weight": 1.8, "label": "arithmetic"},
+        {"regex": "\\b(?:how\\s+many|convert)\\s+(?:\\d+(?:\\.\\d+)?\\s+)?[a-z]+\\s+(?:in|to|into)\\s+(?:\\d+(?:\\.\\d+)?\\s+)?[a-z]+\\b", "weight": 1.6, "label": "unit_conv"}
+      ],
+      "keywords": {
+        "offline": 1.6,
+        "private": 1.5,
+        "no cloud": 1.6,
+        "stay local": 1.6,
+        "local lookup": 1.5,
+        "local draft": 1.5,
+        "local helper": 1.5,
+        "quick": 1.1,
+        "explain": 1.1,
+        "summarize": 1.1,
+        "summary": 1.1,
+        "difference between": 1.2,
+        "what does": 1.0,
+        "convert": 0.8,
+        "rewrite": 0.9,
+        "format this": 1.0,
+        "concisely": 0.9
+      }
+    }
+  }
+}

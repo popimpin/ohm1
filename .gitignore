@@ -1,0 +1,41 @@
+# Secrets, tokens, and local state
+.env
+.env.*
+*.pem
+*.key
+*secret*
+*token*
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Artifacts & OS clutter
+artifacts/
+scratch/
+.DS_Store
+Thumbs.db
+
+# Android / Gradle build outputs
+.gradle/
+app/build/
+build/
+local.properties
+*.apk
+*.aab
+*.ap_
+*.dex
+*.iml
+.idea/
+
+# phone usage data (what the person typed) - never commit
+alnoe/workspace/route_corrections.jsonl
+.kotlin/

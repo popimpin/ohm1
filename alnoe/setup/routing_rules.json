@@ -1,0 +1,7 @@
+{
+  "local_tasks": ["quick_edit", "summarize", "test_triage", "draft", "lint"],
+  "cloud_tasks": ["architecture", "multi_file_refactor", "deep_research"],
+  "cloud_cli_priority": ["claude", "agy", "codex"],
+  "local_model_priority": ["qwen", "coder", "ornith", "llama", "gemma"],
+  "exclude_model_substrings": ["embed", "rerank"]
+}

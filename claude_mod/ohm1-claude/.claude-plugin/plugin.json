@@ -1,0 +1,8 @@
+{
+  "name": "ohm1-claude",
+  "version": "0.1.0",
+  "description": "Away mode for Claude Code: routes file/command approvals, replies, and mobile prompts through Ohm1 PC.",
+  "author": {
+    "name": "Agent Ohm"
+  }
+}
