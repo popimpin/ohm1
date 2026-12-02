@@ -259,6 +259,7 @@ class MainActivity : ComponentActivity() {
                             messages = snap.messages,
                             targetAgent = nextTarget,
                             targetKind = nextKind,
+                            selectedMsgId = WorkspaceEngine.liveSelectedMsgId(uiState.selectedMsgId, snap.messages),
                             isOnline = true,
                             statusText = "Live",
                             serverSeq = snap.seq
@@ -559,9 +560,7 @@ class MainActivity : ComponentActivity() {
                             uiState = uiState.copy(refusalHint = "Tap an agent box on the left to choose who gets this.")
                         }
                         if (trimmed.isNotEmpty() && target != null && uiState.isOnline) {
-                            val replyToId = uiState.messages.lastOrNull {
-                                it.agent == target && it.kind == "ask"
-                            }?.id ?: uiState.selectedMsgId
+                            val replyToId = WorkspaceEngine.replyToFor(target, uiState.selectedMsgId, uiState.messages)
                             scope.launch {
                                 val res = withContext(Dispatchers.IO) {
                                     AlnoeClient.sendReply(
@@ -577,6 +576,7 @@ class MainActivity : ComponentActivity() {
                                     uiState = uiState.copy(
                                         targetAgent = sug.agent,
                                         targetKind = sug.kind,
+                                        selectedMsgId = null,
                                         refusalHint = ""
                                     )
                                     reconnectTick += 1

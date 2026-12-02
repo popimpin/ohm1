@@ -4,8 +4,8 @@ import org.json.JSONObject
 import org.junit.Assert.*
 import org.junit.Test
 
-/** Sprint 32: "Free, except what you'd regret" on the phone - folded auto rows, asks-because, what buzzes. */
-class Sprint32Test {
+/** "Free, except what you'd regret" on the phone: folded auto rows, the asks-because line, and what buzzes. */
+class GuardedFreedomTest {
     private fun card(readable: String, auto: Boolean = false, resolution: String? = null, asks: List<String> = emptyList()) =
         ApprovalCardData(
             headline = "Codex wants to run: $readable", whyStopped = "Codex wants to run a command",

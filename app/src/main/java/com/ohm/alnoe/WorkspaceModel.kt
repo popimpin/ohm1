@@ -343,6 +343,23 @@ object WorkspaceEngine {
         return suggestRoute(state, draftText).agent
     }
 
+    /** Returns [selected] only if a message with that id exists in [messages], else null. */
+    fun liveSelectedMsgId(selected: String?, messages: List<WorkspaceMessage>): String? {
+        if (selected == null) return null
+        return if (messages.any { it.id == selected }) selected else null
+    }
+
+    /**
+     * Returns the reply_to message id for [target]: the last pending "ask" from [target],
+     * else [selected] if it exists in [messages] and belongs to [target], else null.
+     */
+    fun replyToFor(target: String, selected: String?, messages: List<WorkspaceMessage>): String? {
+        val pendingAsk = messages.lastOrNull { it.agent == target && it.kind == "ask" }?.id
+        if (pendingAsk != null) return pendingAsk
+        if (selected == null) return null
+        return messages.firstOrNull { it.id == selected && it.agent == target }?.id
+    }
+
     fun trySendReply(
         state: CockpitUiState,
         rawText: String,
