@@ -1,5 +1,7 @@
 # Ohm1
 
+[![CI](https://github.com/popimpin/ohm1/actions/workflows/ci.yml/badge.svg)](https://github.com/popimpin/ohm1/actions/workflows/ci.yml)
+
 **Your phone, your PC, your coding agents.** Ohm1 lets you follow and steer the AI coding agents running on your own
 PC from your phone - read what they did, answer their questions, approve or refuse their commands - and lets those
 agents send each other messages.

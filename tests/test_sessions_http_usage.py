@@ -17,7 +17,7 @@ from alnoe.agent_door import AgentDoor
 from alnoe.bridge.codex_appserver import CodexBridge
 from alnoe.server import AlnoeServer, _sign_key
 
-FIXTURE = Path(__file__).resolve().parent / "fixtures" / "codex_token_usage_sample.json"
+FIXTURE = Path(__file__).resolve().parent / "fixtures" / "codex_usage_sample.json"
 
 
 def _sign_headers(method: str, path: str, body: bytes, device_id: str, sign_key_hex: str) -> dict[str, str]:

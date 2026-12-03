@@ -1,0 +1,26 @@
+{
+  "method": "thread/tokenUsage/updated",
+  "params": {
+    "threadId": "01a21fa6-e535-7191-b6c0-217942938577",
+    "turnId": "01a21fa6-e5d7-7a73-a791-ebd77f49da60",
+    "tokenUsage": {
+      "total": {
+        "totalTokens": 18830,
+        "inputTokens": 18771,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 18688,
+        "outputTokens": 59,
+        "reasoningOutputTokens": 56
+      },
+      "last": {
+        "totalTokens": 18830,
+        "inputTokens": 18771,
+        "cachedInputTokens": 0,
+        "cacheWriteInputTokens": 18688,
+        "outputTokens": 59,
+        "reasoningOutputTokens": 56
+      },
+      "modelContextWindow": 258400
+    }
+  }
+}
